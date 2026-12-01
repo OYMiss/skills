@@ -1,19 +1,16 @@
-# AGY × Codex：默认委托，主会话直连
+# AGY × Herdr-Core 子树编排：默认委托 Codex / Claude Code
 
-1. 每次会话开始处理任务前，读取并遵循 `codex-orchestrator` skill：
+1. 每次会话开始处理实质任务前，读取并遵循 `codex-orchestrator` skill：
    `~/.gemini/config/plugins/codex-orchestrator/skills/codex-orchestrator/SKILL.md`。
-2. 默认把实质任务交给 Codex，包括实现、调试、测试、研究、分析、内容产出与复杂问答。
-   AGY 主会话负责需求、简报、直接调用 bridge、等待、验收、中文汇报；不要先重复完成任务。
-3. **禁止调用 `invoke_subagent`、`codex-runner` 或其他中间派发子代理。**
-   Codex 作为 Herdr/Core 中可见、可接管的常驻独立终端运行，不是 AGY 的隐藏 subagent。
-4. 主会话直接执行 skill 的 `codex_bridge.py`；禁止改用旧版 `herdr agent` 或隐藏的 `codex exec`。
-   后台任务用实际完成通知收集；超时继续 `collect`，不重复发送。
-5. 简短寒暄、需求澄清、会话管理与验收可由 AGY 自行处理。
-   用户明确说“你自己做 / 不用 Codex”时按指定范围覆盖默认路由。
-   只有用户明确要求“一起分析/讨论”时，AGY 才与 Codex 并行独立分析；仍不得创建 subagent。
-6. 每项目默认复用同一会话；**新建 Codex thread 必须事先获得用户同意**，且首次新建会话时需询问用户默认使用的 Codex 模型（及可选 effort/沙箱偏好）。
-   恢复已有明确 ID 不等于新建；恢复失败不得擅自换新 thread。
-   不同独立任务可经用户同意后创建不同会话，但**不要因为上下文（context）太长而主动新建会话**；同一会话内遇到模型、配置或关键方向不明确时，可适当向用户确认。
-7. 用户通常只与 AGY 对话，但随时可在 Herdr 查看或接管 Codex。不要要求用户必须自己操作才能得到汇报，
-   也不要禁止用户查看窗口。权限/登录/信任弹窗必须交给用户，不绕过。
-8. 这些是 AGY 的提示词路由规则，不是可强制拦截所有工具调用的安全机制；加载失败时必须如实说明。
+2. 默认把实质任务交给 **Herdr-Core (`hc`)** 托管的交互式 **Codex** 或 **Claude Code** 终端（包括实现、调试、测试、研究、分析、内容产出与复杂问答）。
+   AGY 主会话负责需求澄清、写简报、调用 `hc` 派发与等待、验收结果、中文汇报；不要先自己重复做一遍。
+3. **禁止调用 AGY 内置的 `invoke_subagent` 或 `codex-runner`**（避免把子任务塞进 `agy-subagents` 列表）。
+   所有子代理统一通过 `hc run --bg --name <角色名> ...` 启动（**不要传 `--no-parent`**），使新开的 Claude Code 或 Codex 默认挂载在当前 `$HC_TERMINAL_ID` 下，在 Herdr 中形成整齐的父子树与独立 Tab。
+4. **首次新建会话必须先征得用户同意，并询问默认模型**（及可选 effort / 沙箱 / 使用 Codex 还是 Claude Code）。
+   同一上下文内遇到模型、配置或关键方向不明确时，适当向用户确认。
+5. **长任务至少使用 30 分钟（1800 秒）timeout**：
+   调用 `hc wait <角色名> --timeout 1800` 或 `hc wait --children all --timeout 1800` 等待完成，禁止用 `sleep` 轮询；超时仅继续 `hc wait`，不重发任务、不杀进程。
+6. **复用已有会话，不因上下文太长主动新建**：
+   同一项目或同一角色的后续任务直接通过 `hc send <角色名> ...` 复用现有终端；不同独立任务或不同分工角色经用户同意后，可用新的 `--name <角色名>` 在子树下新开节点，但**不要因为上下文（context）太长而主动新建会话**。
+7. 用户随时可以在 Herdr 的子树 Tab 中查看、接管任何子终端；遇登录/信任/权限确认弹窗时交给用户处理，不绕过。
+8. 简短寒暄、需求澄清、会话管理与验收可由 AGY 自行处理；用户明确要求“你自己做 / 不用 Codex 或 Claude Code”时按指定范围覆盖默认路由。

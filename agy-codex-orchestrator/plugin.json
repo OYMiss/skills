@@ -1,12 +1,12 @@
 {
   "name": "codex-orchestrator",
-  "displayName": "Codex Orchestrator — Visible Core",
-  "description": "AGY directly routes substantive tasks to a visible persistent Codex terminal through herdr-core, verifies results, and reports in Chinese. No subagent dispatcher. New threads require user consent.",
-  "version": "2.0.0",
+  "displayName": "Herdr-Core Subtree Orchestrator (Codex / Claude Code)",
+  "description": "AGY routes substantive tasks to visible persistent Codex or Claude Code terminals via `hc run --bg --name <role>`, forming a neat parent-child subtree and tabs in Herdr.",
+  "version": "3.0.0",
   "suggestedPrompts": [
-    "查看当前项目的 Codex 会话状态",
-    "显示当前项目的 Codex 窗口",
-    "继续收集当前 Codex 任务的结果",
-    "给这个项目新开一个 Codex 会话"
+    "查看当前 herdr-core 子树中的终端状态",
+    "在子树下新开一个 Codex 终端处理当前项目",
+    "在子树下新开一个 Claude Code 终端处理当前项目",
+    "继续等待并收集子终端任务结果"
   ]
 }
