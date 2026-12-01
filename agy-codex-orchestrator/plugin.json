@@ -1,12 +1,12 @@
 {
   "name": "codex-orchestrator",
-  "displayName": "Herdr-Core Subtree Orchestrator (Codex / Claude Code)",
-  "description": "AGY routes substantive tasks to visible persistent Codex or Claude Code terminals via `hc run --bg --name <role>`, forming a neat parent-child subtree and tabs in Herdr.",
+  "displayName": "Herdr-Core Subtree Orchestrator",
+  "description": "Delegate substantive tasks to interactive Codex or Claude Code terminals via herdr-core (`hc run --bg --name <role>`), organized as a parent-child subtree with tabs.",
   "version": "3.0.0",
   "suggestedPrompts": [
-    "查看当前 herdr-core 子树中的终端状态",
-    "在子树下新开一个 Codex 终端处理当前项目",
-    "在子树下新开一个 Claude Code 终端处理当前项目",
-    "继续等待并收集子终端任务结果"
+    "查看当前终端子树状态",
+    "启动 Codex 子终端处理当前任务",
+    "启动 Claude Code 子终端处理当前任务",
+    "等待并收集子终端结果"
   ]
 }
